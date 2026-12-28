@@ -6,7 +6,7 @@ SELECT
     total_deaths,
     100.0 * total_deaths::numeric
         / NULLIF(total_cases::numeric, 0) AS death_percentage
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NOT NULL
 ORDER BY location, date;
 
@@ -18,7 +18,7 @@ SELECT
     total_cases,
     100.0 * total_cases::numeric
         / NULLIF(population, 0) AS infected_percentage
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NOT NULL
 ORDER BY location, date;
 
@@ -29,7 +29,7 @@ SELECT
     MAX(total_cases) AS highest_case_count,
     100.0 * MAX(total_cases)::numeric
         / NULLIF(population, 0) AS infected_percentage
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NOT NULL
 GROUP BY location, population
 ORDER BY infected_percentage DESC NULLS LAST;
@@ -38,7 +38,7 @@ ORDER BY infected_percentage DESC NULLS LAST;
 SELECT
     location,
     MAX(total_deaths) AS total_death_count
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NOT NULL
 GROUP BY location
 ORDER BY total_death_count DESC NULLS LAST;
@@ -47,7 +47,7 @@ ORDER BY total_death_count DESC NULLS LAST;
 SELECT
     location AS continent_name,
     MAX(total_deaths) AS total_death_count
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NULL
   AND location NOT IN ('World', 'European Union', 'International')
 GROUP BY location
@@ -59,7 +59,7 @@ SELECT
     SUM(new_deaths) AS total_deaths,
     100.0 * SUM(new_deaths)::numeric
         / NULLIF(SUM(new_cases)::numeric, 0) AS death_percentage
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NOT NULL;
 
 -- 5b. Global numbers by date
@@ -69,7 +69,7 @@ SELECT
     SUM(new_deaths) AS total_deaths,
     100.0 * SUM(new_deaths)::numeric
         / NULLIF(SUM(new_cases)::numeric, 0) AS death_percentage
-FROM "CovidDeaths"
+FROM coviddeaths
 WHERE NULLIF(continent, '') IS NOT NULL
 GROUP BY date
 ORDER BY date;
